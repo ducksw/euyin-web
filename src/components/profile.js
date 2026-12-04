@@ -1,6 +1,7 @@
 import { getUserProfile } from "../service/userService.js";
 import { isUserOnline } from "../utils/userOnline.js";
 import { listenUserStatus } from "../service/userRealtime.js";
+import { updateRole } from "../utils/updateRole.js";
 
 let unsubscribeStatus;
 let statusInterval;
@@ -10,19 +11,6 @@ const params = new URLSearchParams(window.location.search);
 const username = params.get("profile");
 
 const box_profile = document.getElementById("box_profile");
-
-function updateRole(roleId) {
-  const roles = {
-    1: { name: "EUYIN Member", color: "#EA580C" },
-    2: { name: "Moderator", color: "#A855F7" },
-    3: { name: "Admin", color: "#DC2626" },
-    4: { name: "Super Admin", color: "darkred" }
-  };
-
-  const role = roles[roleId] || roles[1];
-
-  return `<span style="color: ${role.color};">${role.name}</span>`;
-}
 
 function updateUserStatus(lastSeen) {
   const estado_user = document.getElementById("estado_user");
@@ -44,8 +32,7 @@ function updateUserStatus(lastSeen) {
   }
 
   if (last_seen_element) {
-    last_seen_element.textContent = online ? "En este momento" : 
-      lastSeen ? moment(lastSeen).locale("es").fromNow() : "";
+    last_seen_element.textContent = online ? "En este momento" : lastSeen ? moment(lastSeen).locale("es").fromNow() : "";
   }
 }
 
@@ -54,6 +41,7 @@ function renderProfile(user) {
 
   const role = updateRole(user.role_id);
   currentLastSeen = user.last_seen;
+  console.log("Current Last Seen:", currentLastSeen);
 
   if (user.is_private == false) {
     pv = "Público";

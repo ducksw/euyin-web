@@ -9,13 +9,30 @@
   <title>IMPERIO EUYIN</title>
 </head>
 <body>
-  <header id="header" class="d-flex gap-2 justify-content-between bg-prin mb-3 p-2 rounded-custom border-custom-bottom"></header>
+  <div id="snow-container"></div>
+
+  <header id="header" class="d-flex gap-2 justify-content-between bg-prin mb-3 p-2 rounded-custom border-custom-bottom snow-card"></header>
 
   <div class="d-flex w-100 gap-3">
 
     <!-- BOX IZQUIERDA -->
     <div class="d-flex rounded flex-column w-100 gap-3">
-      <section class="d-flex bg-prin p-3 border-custom-bottom rounded-custom flex-column gap-3 w-100">
+      <section class="d-flex bg-prin rounded-custom p-2 border-custom-bottom flex-column gap-3 w-100 snow-card">
+        <div class="welcome-banner">
+          <img src="./src/image/image_welcome.webp" alt="Imperio Euyin" class="rounded-custom box_welcome_image" />
+          <div class="welcome-overlay">
+            <span class="welcome-title">Bienvenido</span>
+            <span class="mt-2 description_welcome">Euyin es una página web dedicada a proporcionar <br/>información actualizada sobre el universo de Euyin.<br/></span>
+
+            <div class="welcome-actions">
+              <a href="#entrar" class="rules-link" id="btn_entrar"><img src="./src/image/login.svg"> Entrar</a>
+              <a href="#reglas" class="rules-link">Reglas</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="d-flex bg-prin p-3 border-custom-bottom rounded-custom flex-column gap-3 w-100 snow-card">
         <b class="title-news">NOTICIAS EUYIN</b>
 
         <div id="box_news" class="d-flex flex-column" style="gap: 12px;"></div>
@@ -23,14 +40,17 @@
     </div>
 
     <!-- BOX DERECHA -->
-    <div class="d-flex flex-column" style="max-width: 100%; width: 43%; height: 100%;">
-      <button 
-        type="button" 
-        class="btn btn-primary"
-        data-bs-toggle="modal" 
-        data-bs-target="#myModal">
-        Abrir modal
-      </button>
+    <div class="d-flex flex-column" style="max-width: 100%; width: 45%; height: 100%;">
+
+      <section class="d-flex flex-column gap-1 bg-prin rounded-custom p-3 box_comunidad snow-card border-custom-bottom">
+        <b class="title_welcome fs-6">EUYIN STATS</b>
+      </section>
+      
+      <section class="d-flex flex-column mt-3 gap-1 bg-prin rounded-custom p-3 box_comunidad snow-card border-custom-bottom">
+        <b class="title_welcome fs-6">NUEVOS USUARIOS</b>
+
+        <div id="box_new_users" class="d-flex flex-column gap-4 mt-3"></div>
+      </section>
     </div>
 
   </div>
@@ -62,6 +82,7 @@
   
   <script type="module" src="./src/components/header.js"></script>
   <script type="module" src="./src/components/create_news.js"></script>
+  <script type="module" src="./src/utils/snow.js"></script>
   <script type="module" src="./src/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>

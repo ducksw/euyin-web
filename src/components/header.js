@@ -44,21 +44,37 @@ function renderSkeleton() {
   `;
 }
 
+// BUTTONS LOGIN WITH GOOGLE
 const btnLogin = document.querySelector("#signWithGoogle");
+const btn_entrar = document.querySelector("#btn_entrar");
 
 btnLogin.addEventListener("click", async () => {
   await signInWithGoogle();
 });
 
+if (btn_entrar) {
+  btn_entrar.addEventListener("click", async () => {
+    await signInWithGoogle();
+  });
+}
+
 async function renderUser(authUser) {
   if (!authUser) {
     document.querySelector("#btn_log").style.display = "flex";
     document.querySelector("#profile_box").style.display = "none";
+    if (btn_entrar) {
+      btn_entrar.style.display = "flex";
+    }
     return;
   }
 
   document.querySelector("#btn_log").style.display = "none";
   document.querySelector("#profile_box").style.display = "flex";
+
+  if (btn_entrar) {
+    btn_entrar.style.display = "none";
+  }
+
 
   renderSkeleton();
 

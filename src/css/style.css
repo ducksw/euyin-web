@@ -105,6 +105,113 @@ body {
   border-radius: 10px;
 }
 
+.footer_news {
+  font-size: 13px;
+}
+
+.btn-like {
+  /*background-color: #2577A6;*/
+  background-color: #222222;
+  padding: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.welcome-banner {
+  position: relative;
+  display: inline-block;
+  border-radius: 10px;
+  max-width: 900px; /* Ajusta según el ancho de tu contenedor */
+  overflow: hidden;
+  background-color: #000000;
+  border: 1px solid #111111;
+}
+
+.box_welcome_image {
+  display: block;
+  width: 100%;
+  height: 250px;
+  /*object-fit: cover;*/
+}
+
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-start;
+  padding: 2rem;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.welcome-title {
+  color: #ffffff;
+  /* background: linear-gradient(90deg, #FF3B30, #B91C1C, #F59E0B); */
+  /* background-clip: text; */
+  /* -webkit-text-fill-color: transparent; */
+  /* font-size: clamp(1.5rem, 3.5vw, 2.75rem); */
+  font-size: 35px;
+  font-family: "Unbounded", sans-serif;
+  /* font-weight: 800; */
+  font-weight: bold;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 20px rgba(220, 53, 69, 0.35);
+}
+
+.description_welcome {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 20px rgba(220, 53, 69, 0.35);
+  font-size: 14px;
+  color: #ADB5B2;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 5px;
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  pointer-events: auto; /* Permite el clic aunque el overlay tenga pointer-events: none */
+}
+
+.rules-link {
+  background-color: #111111;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.rules-link:hover {
+  background-color: #222222;
+  transition: background-color 0.3s ease;
+}
+
+@media (max-width: 576px) {
+  .welcome-overlay {
+    padding: 1rem;
+    align-items: flex-end;
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.2) 65%,
+      transparent 100%
+    );
+  }
+
+  .welcome-banner {
+    height: 100%;
+  }
+}
+
 #circle_status {
   position: absolute;
   bottom: -5px;
@@ -248,9 +355,116 @@ body {
   border-radius: 5px;
 }
 
+#snow-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+  /* z-index: -1; */
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  user-select: none;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  opacity: 0.8;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.role-badge {
+  font-size: 13px;
+}
+
+.box_comunidad.snow-card {
+  position: relative;
+  overflow: visible !important; /* Evita que rounded-custom u otro estilo recorte la nieve */
+}
+
+.box_comunidad.snow-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -19px;
+  right: -29px;
+  height: 12px;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    /* Pegote izquierdo */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 28'%3E%3Cpath d='M6 18 C4 12, 12 4, 21 6 C26 2, 36 3, 40 9 C46 8, 52 13, 47 18 C42 21, 35 17, 29 18 C22 19, 15 24, 10 26 C8 23, 8 20, 6 18 Z' fill='%23f4f7fb' stroke='%23111111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    /* Pegote central */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 28'%3E%3Cpath d='M8 8 C16 5, 28 6, 40 8 C52 5, 68 5, 82 8 C96 6, 112 9, 122 14 C115 17, 104 15, 94 17 C84 21, 72 21, 63 17 C52 19, 38 18, 25 15 C16 13, 10 11, 8 8 Z' fill='%23f4f7fb' stroke='%23111111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    /* Pegote derecho */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 24'%3E%3Cpath d='M10 14 C14 6, 26 4, 36 8 C44 6, 54 9, 58 14 C48 16, 36 15, 24 16 C17 17, 12 16, 10 14 Z' fill='%23f4f7fb' stroke='%23111111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:
+    14px top,
+    52% top,
+    calc(100% - 14px) top;
+  background-size:
+    76px 22px,
+    112px 22px,
+    62px 18px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+}
+
+.snow-card {
+  position: relative;
+  /* background-color: #14171d;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem; */
+  /* border: 1px solid rgba(255, 255, 255, 0.06); */
+  /* Importante: NO pongas overflow: hidden aquí o recortará la nieve que sobresale */
+}
+
+/* Nieve principal (izquierda, centro y derecha) */
+.snow-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: -4px;
+  right: -4px;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    /* Pegote izquierdo */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 28'%3E%3Cpath d='M6 18 C4 12, 12 4, 21 6 C26 2, 36 3, 40 9 C46 8, 52 13, 47 18 C42 21, 35 17, 29 18 C22 19, 15 24, 10 26 C8 23, 8 20, 6 18 Z' fill='%23f4f7fb' stroke='%23252a34' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    /* Pegote central */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 28'%3E%3Cpath d='M8 8 C16 5, 28 6, 40 8 C52 5, 68 5, 82 8 C96 6, 112 9, 122 14 C115 17, 104 15, 94 17 C84 21, 72 21, 63 17 C52 19, 38 18, 25 15 C16 13, 10 11, 8 8 Z' fill='%23f4f7fb' stroke='%23252a34' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    /* Pegote derecho */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 24'%3E%3Cpath d='M10 14 C14 6, 26 4, 36 8 C44 6, 54 9, 58 14 C48 16, 36 15, 24 16 C17 17, 12 16, 10 14 Z' fill='%23f4f7fb' stroke='%23252a34' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position:
+    12px top,
+    52% top,
+    calc(100% - 14px) top;
+  background-size:
+    78px 22px,
+    115px 22px,
+    64px 18px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+
 /* Respeta la preferencia de movimiento */
 @media (prefers-reduced-motion: reduce) {
   .skeleton::after {
     animation: none;
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(80px, 110vh, 0) rotate(360deg);
   }
 }
