@@ -98,7 +98,7 @@ function render_news(news) {
           </div>
 
           <div class="btn-like">
-            <img src="../src/image/hearth_icon.svg"
+            <img src="./src/image/hearth_icon.svg"
                  alt="Like" width="20" height="20">
           </div>
         </div>

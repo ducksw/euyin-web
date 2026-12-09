@@ -23,11 +23,11 @@ header.innerHTML = `
     </div>
 
       <div id="btn_log" class="btn_log">
-        <a href="#"  class="d-flex align-items-center gap-2 rounded border border-dark p-1 small text-decoration-none text-light justify-content-center link_login" style="max-width: 100%; width: 100px;" id="signWithGoogle"><img src="../src/image/login.svg" style="max-width: 100%; width: 20px;">Entrar</a>
+        <a href="#"  class="d-flex align-items-center gap-2 rounded border border-dark p-1 small text-decoration-none text-light justify-content-center link_login" style="max-width: 100%; width: 100px;" id="signWithGoogle"><img src="./src/image/login.svg" style="max-width: 100%; width: 20px;">Entrar</a>
       </div>
       <div class="gap-3" id="profile_box" style="display: none;">
         <div class="d-flex align-items-center">
-          <a href="#"><img src="../src/image/notifications_icon.svg" style="width: 20px;"></a>
+          <a href="#"><img src="./src/image/notifications_icon.svg" style="width: 20px;"></a>
         </div>
         <a href="#" class="text-decoration-none text-light" id="profile"></a>
       </div>
