@@ -10,6 +10,9 @@ import { updateRole } from "./utils/updateRole.js";
 
 const box_news = document.getElementById("box_news");
 const box_new_users = document.getElementById("box_new_users");
+const box_legiones = document.getElementById("box_legiones");
+
+const icon_arrow = document.querySelector(".icon_arrow");
 
 function render_new_users(users) {
   box_new_users.innerHTML = "";
@@ -49,10 +52,12 @@ function render_new_users(users) {
 function render_news(news) {
   if (!box_news) return;
 
-  box_news.innerHTML = news.slice(0, 10).map(key => {
-    const createdAt = moment(key.created_at).locale("es") .format("MMM D, YYYY h:mm A");
+  box_news.innerHTML = news
+    .slice(0, 10)
+    .map((key) => {
+      const createdAt = moment(key.created_at).locale("es").format("MMM D, YYYY h:mm A");
 
-    return ` <div class="d-flex rounded flex-column bg-news p-2 box_only_posts" style="cursor: pointer;" data-post-id="${key.id}">
+      return ` <div class="d-flex rounded flex-column bg-news p-2 box_only_posts" style="cursor: pointer;" data-post-id="${key.id}">
         <div class="d-flex justify-content-between align-items-center">
           <b style="font-size: 20px; color: brown;">
             ${key.title}
@@ -104,11 +109,11 @@ function render_news(news) {
         </div>
       </div>
     `;
-  }).join("");
+    })
+    .join("");
 }
 
 box_news?.addEventListener("click", (event) => {
-
   // Ignorar enlaces y botones
   if (event.target.closest("a, button, .btn-like")) {
     return;
@@ -130,24 +135,25 @@ box_news?.addEventListener("click", (event) => {
   window.location.href = `post.html?id=${id}`;
 });
 
+icon_arrow.addEventListener("click", () => {
+  box_legiones.classList.toggle("hidden");
+  icon_arrow.classList.toggle("arrow-active");
+});
+
 async function init() {
-  box_news.innerHTML = newsSkeleton();
+  // box_news.innerHTML = newsSkeleton();
   box_new_users.innerHTML = usersSkeleton();
 
   try {
-    const [users, news] = await Promise.all([
-      getUsers(),
-      getNews()
-    ])
+    const [users, news] = await Promise.all([getUsers(), getNews()]);
 
-    if (news) {
-      render_news(news);
-    }
+    // if (news) {
+    //   render_news(news);
+    // }
 
     if (users) {
       render_new_users(users);
     }
-
   } catch (error) {
     console.log(error);
   }

@@ -14,14 +14,13 @@ function viewPost(post) {
       <b style="font-size: 20px; color: brown;">${news.title}</b>
       <div class="parr mt-1">${news.content}</div>
     </div>
-  `
+  `;
 
   console.log(news);
 }
 
 async function init() {
-
   viewPost(await getNews());
 }
 
-init()
+init();

@@ -18,7 +18,6 @@ header.innerHTML = `
         <a href="./dibujos.html" class="nav-link-header">Dibujos</a>
         <a href="#" onclick="warning(event)" class="nav-link-header">Chat</a>
         <a href="./admins.html" class="nav-link-header">Admins</a>
-        <a href="#" class="nav-link-header">Forums</a>
       </div>
     </div>
 
@@ -75,7 +74,6 @@ async function renderUser(authUser) {
     btn_entrar.style.display = "none";
   }
 
-
   renderSkeleton();
 
   // Consultar registro completo de public.users
@@ -118,7 +116,7 @@ async function renderUser(authUser) {
 const currentPath = window.location.pathname;
 const links = nav.querySelectorAll(".nav-link-header");
 
-links.forEach(link => {
+links.forEach((link) => {
   const rawHref = link.getAttribute("href");
 
   if (!rawHref) return;
@@ -133,7 +131,9 @@ links.forEach(link => {
 });
 
 async function init() {
-  const { data: { session } } = await supabase.auth.getSession();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
   renderUser(session?.user ?? null);
 }
 

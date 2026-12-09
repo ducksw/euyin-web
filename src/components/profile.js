@@ -63,7 +63,7 @@ function renderProfile(user) {
         <div class="avatar_container">
           <a href="#">
             <img
-              src="${user.avatar_url || '../src/image/default-avatar.png'}"
+              src="${user.avatar_url || "../src/image/default-avatar.png"}"
               class="user_avatar"
               id="user_avatar"
             >
