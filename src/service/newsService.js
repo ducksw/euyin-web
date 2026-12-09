@@ -13,7 +13,8 @@ export async function getNews() {
       users (
         id,
         name,
-        avatar_url
+        avatar_url,
+        role_id
       )
     `)
     .order("created_at", { ascending: false });

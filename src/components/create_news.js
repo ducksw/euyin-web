@@ -26,19 +26,3 @@ async function init() {
 }
 
 init()
-
-/*
-const news = await createNews({
-  title: "HOLA",
-  content: "OSIIIIIII",
-  image: null,
-});
-
-if (news) {
-  console.log("NOTICIA CREADA", news);
-}
-
-export {
-  news
-}
-*/

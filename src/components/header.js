@@ -18,7 +18,7 @@ header.innerHTML = `
         <a href="../dibujos.html" class="nav-link-header">Dibujos</a>
         <a href="#" onclick="warning(event)" class="nav-link-header">Chat</a>
         <a href="../admins.html" class="nav-link-header">Admins</a>
-        <a href="#" class="nav-link-header">Carnet</a>
+        <a href="#" class="nav-link-header">Forums</a>
       </div>
     </div>
 

@@ -2,6 +2,7 @@ import { getUserProfile } from "../service/userService.js";
 import { isUserOnline } from "../utils/userOnline.js";
 import { listenUserStatus } from "../service/userRealtime.js";
 import { updateRole } from "../utils/updateRole.js";
+import { profileSkeleton } from "../utils/skeleton.js";
 
 let unsubscribeStatus;
 let statusInterval;
@@ -37,6 +38,8 @@ function updateUserStatus(lastSeen) {
 }
 
 function renderProfile(user) {
+  box_profile.innerHTML = "";
+
   let pv = "";
 
   const role = updateRole(user.role_id);
@@ -130,6 +133,8 @@ function renderProfile(user) {
 }
 
 async function init() {
+  box_profile.innerHTML = profileSkeleton();
+
   if (!username) {
     box_profile.textContent = "Perfil no especificado.";
     return;

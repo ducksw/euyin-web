@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap');
+
+.btn_add_comment {
+  background-color: #1c1c1c;
+  font-size: 14px !important;
+  padding: 5px;
+  text-shadow: none;
+  font-weight: normal;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Rubik";
+}
+
+.btn_add_comment:hover {
+  background-color: #222222;
+  transition: all 0.3s ease;
+}
+
+.title-article {
+  font-family: "Unbounded";
+  color: white;
+  font-size: 20px;
+  border-bottom: 1px solid #222222;
+  padding-bottom: 5px;
+}
+
+.title-comment {
+  font-family: "Unbounded";
+  color: white;
+  font-size: 16px;
+  border-bottom: 1px solid #222222;
+  padding-bottom: 5px;
+}
