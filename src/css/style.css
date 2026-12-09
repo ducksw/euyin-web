@@ -459,6 +459,10 @@ body {
 }
 
 @media (max-width: 800px) {
+  body {
+    padding: 4px !important; 
+  }
+
   .box_main {
     display: flex;
     flex-direction: column;
