@@ -9,7 +9,7 @@ header.innerHTML = `
   <nav class="d-flex justify-content-between align-items-center w-100">
     <div class="d-flex gap-4">
       <div class="d-flex align-items-center gap-2">
-        <img id="icon" src="../src/image/icon-color.png">
+        <img id="icon" src="./src/image/icon-color.png">
         <span class="title-web">IMPERIO EUYIN</span>
       </div>
       <div class="d-flex gap-2 align-items-center" id="nav">
