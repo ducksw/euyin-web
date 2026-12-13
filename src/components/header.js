@@ -4,6 +4,7 @@ import { signInWithGoogle, logOut } from "./login_auth.js";
 import { startOnlineStatus, stopOnlineStatus } from "../utils/userOnline.js";
 
 const header = document.querySelector("#header");
+const header_mobile = document.querySelector("#header_mobile");
 
 header.innerHTML = `
   <nav class="d-flex justify-content-between align-items-center w-100">
@@ -31,6 +32,16 @@ header.innerHTML = `
         <a href="#" class="text-decoration-none text-light" id="profile"></a>
       </div>
   </nav>
+`;
+
+header_mobile.innerHTML = `
+  <div class="d-flex gap-2 align-items-center" id="nav_mobile">
+    <a href="./index.html" class="nav-link-header">Principal</a>
+    <a href="./loboshambrientos.html" class="nav-link-header">Lobos Hambrientos</a>
+    <a href="./dibujos.html" class="nav-link-header">Dibujos</a>
+    <a href="#" onclick="warning(event)" class="nav-link-header">Chat</a>
+    <a href="./admins.html" class="nav-link-header">Admins</a>
+  </div>
 `;
 
 function renderSkeleton() {
