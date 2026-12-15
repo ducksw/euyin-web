@@ -571,4 +571,17 @@ body {
   .welcome-overlay {
     padding: 1rem;
   }
+
+  .avatar_container {
+    width: 6rem;
+    height: 6rem;
+  }
+  .user_avatar {
+    width: 6rem;
+    height: 6rem;
+  }
+  #circle_status {
+    width: 30px;
+    height: 30px;
+  }
 }

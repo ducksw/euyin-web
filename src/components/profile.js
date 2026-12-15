@@ -13,6 +13,9 @@ const username = params.get("profile");
 
 const box_profile = document.getElementById("box_profile");
 
+const nav_user_name = document.getElementById("nav_user_name");
+nav_user_name.innerHTML = `${username}`;
+
 function updateUserStatus(lastSeen) {
   const estado_user = document.getElementById("estado_user");
   const circle = document.getElementById("circle_status");
