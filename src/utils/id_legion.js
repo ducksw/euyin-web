@@ -1,0 +1,5 @@
+const ID_EUYIN = "9361e2a1-a3e5-442c-b287-062a3492e9b1";
+const ID_AYP = "";
+const ID_LOBOS_HAMBRIENTOS = "";
+
+export { ID_EUYIN, ID_AYP, ID_LOBOS_HAMBRIENTOS };

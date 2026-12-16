@@ -9,10 +9,23 @@ export function updateRole(roleId) {
     1: { name: "EUYIN Member", color: "#EA580C" },
     2: { name: "Moderator", color: "#A855F7" },
     3: { name: "Admin", color: "#DC2626" },
-    4: { name: "Super Admin", color: "darkred" }
+    4: { name: "Super Admin", color: "darkred" },
   };
 
   const role = roles[roleId] || roles[1];
 
   return `<span style="color: ${role.color};">${role.name}</span>`;
+}
+
+export function updateColorRole(roleId) {
+  const roles = {
+    1: { name: "EUYIN Member", color: "#EA580C" },
+    2: { name: "Moderator", color: "#A855F7" },
+    3: { name: "Admin", color: "#DC2626" },
+    4: { name: "Super Admin", color: "darkred" },
+  };
+
+  const role = roles[roleId] || roles[1];
+
+  return role.color;
 }
