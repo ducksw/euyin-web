@@ -44,6 +44,35 @@ body {
   transition: 0.3s all ease;
 }
 
+.input_title {
+  background-color: #000000;
+  border: 1px solid #171918;
+  padding: 9px 12px;
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  width: 380px;
+}
+
+.input_title:focus {
+  outline: none;
+  border: 1px solid #222222;
+}
+
+.btn_new_topics {
+  background-color: #171918;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s all ease;
+}
+
+.btn_new_topics:hover {
+  background-color: #202424;
+  transition: 0.3s all ease;
+}
+
 .desp_leg {
   color: #adb5b2;
   /* width: 60%; */

@@ -1,0 +1,214 @@
+import { getPosts } from "../service/postService.js";
+import { ID_EUYIN } from "../utils/id_legion.js";
+import { updateColorRole, updateRole } from "../utils/updateRole.js";
+import { listenReplies } from "../service/postRealtime.js";
+import { onRepliesUpdated } from "../service/threadEvents.js";
+import { supabase } from "../service/supabase.js";
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("thread");
+
+const title_thread = document.getElementById("title_thread");
+const title_thread_topic = document.getElementById("title_thread_topic");
+const thread_post = document.getElementById("thread_post");
+const reply_post = document.getElementById("reply_post");
+const thread_post_box = document.getElementById("thread_post_box");
+
+let repliesChannel = null;
+let refreshVersion = 0;
+
+function hasContent(html) {
+  if (!html) return false;
+
+  const temp = document.createElement("div");
+  temp.innerHTML = html;
+
+  if (temp.querySelector("img, video, iframe, embed, object")) {
+    return true;
+  }
+
+  return temp.textContent.replace(/\u00A0/g, " ").trim().length > 0;
+}
+
+function renderReply(reply) {
+  const replyRole = updateRole(reply.users.role_id);
+  const createdAt = moment(reply.created_at).locale("es").fromNow();
+
+  return `
+    <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
+      <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
+
+        <div
+          class="d-flex flex-column align-items-center flex-shrink-0"
+          style="min-width: 110px;"
+        >
+          <div class="d-flex flex-column align-items-center">
+            <a
+              href=""
+              class="text-decoration-none text-light text-center"
+              style="font-size: 18px; font-weight: bold;"
+            >
+              ${reply.users.name}
+            </a>
+
+            <span style="font-size: 13px;">
+              ${replyRole}
+            </span>
+          </div>
+
+          <img
+            style="width: 86px; height: 86px; object-fit: cover;"
+            class="rounded mt-3"
+            src="${reply.users.avatar_url}"
+            alt="Avatar"
+          >
+        </div>
+
+        <div class="flex-grow-1 min-w-0 text-break">
+          <small>${createdAt}</small>
+
+          <div class="mt-3">
+            ${reply.content}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+async function refreshReplies() {
+  const currentVersion = ++refreshVersion;
+
+  try {
+    const posts = await getPosts(ID_EUYIN);
+
+    if (currentVersion !== refreshVersion) return;
+
+    const thread = posts.find((post) => post.id === id);
+
+    if (!thread) return;
+
+    reply_post.innerHTML = "";
+
+    thread.replies.forEach((reply) => {
+      reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
+    });
+  } catch (error) {
+    console.error("Error al actualizar respuestas:", error);
+  }
+}
+
+const unsubscribeReplies = onRepliesUpdated(async () => {
+  console.log("Actualización local de respuestas");
+  await refreshReplies();
+});
+
+async function viewThread(posts) {
+  const p = posts.find((item) => item.id === id);
+
+  if (!p) {
+    title_thread.innerHTML = "";
+    title_thread_topic.innerHTML = "";
+    thread_post.innerHTML = "";
+    reply_post.innerHTML = "";
+    thread_post_box.classList.add("d-none");
+    return;
+  }
+
+  const createdAt = moment(p.created_at).locale("es").fromNow();
+  const role = updateRole(p.users.role_id);
+
+  title_thread.textContent = p.title;
+
+  title_thread_topic.innerHTML = `
+    <div class="d-flex flex-column">
+      <h1 style="font-size: 24px; font-weight: 700;">
+        ${p.title}
+      </h1>
+
+      <span style="font-size: 13px;">
+        Por
+        <span style="color: ${updateColorRole(p.users.role_id)}">
+          ${p.users.name}
+        </span>,
+        <span>${createdAt}</span>
+      </span>
+    </div>
+  `;
+
+  thread_post.innerHTML = "";
+  reply_post.innerHTML = "";
+
+  // Publicación principal
+  if (hasContent(p.content)) {
+    thread_post_box.classList.remove("d-none");
+
+    thread_post.innerHTML = `
+      <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
+        <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
+
+          <div
+            class="d-flex flex-column align-items-center flex-shrink-0"
+            style="min-width: 110px;"
+          >
+            <div class="d-flex flex-column align-items-center">
+              <a
+                href=""
+                class="text-decoration-none text-light text-center"
+                style="font-size: 18px; font-weight: bold;"
+              >
+                ${p.users.name}
+              </a>
+
+              <span style="font-size: 13px;">
+                ${role}
+              </span>
+            </div>
+
+            <img
+              style="width: 86px; height: 86px; object-fit: cover;"
+              class="rounded mt-3"
+              src="${p.users.avatar_url}"
+              alt="Avatar"
+            >
+          </div>
+
+          <div class="flex-grow-1 min-w-0 text-break">
+            ${p.content}
+          </div>
+
+        </div>
+      </div>
+    `;
+  } else {
+    thread_post_box.classList.add("d-none");
+  }
+
+  p.replies.forEach((reply) => {
+    reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
+  });
+}
+
+async function init() {
+  if (!id) return;
+
+  try {
+    const posts = await getPosts(ID_EUYIN);
+
+    await viewThread(posts);
+
+    if (repliesChannel) {
+      await supabase.removeChannel(repliesChannel);
+      repliesChannel = null;
+    }
+
+    repliesChannel = listenReplies(id, async () => {
+      await refreshReplies();
+    });
+  } catch (error) {
+    console.error("Error al inicializar el thread:", error);
+  }
+}
+
+init();

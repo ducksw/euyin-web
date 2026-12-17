@@ -16,6 +16,18 @@ export async function getPosts(legionId) {
         name,
         avatar_url,
         role_id
+      ),
+      replies (
+        id,
+        content,
+        created_at,
+        user_id,
+        users (
+          id,
+          name,
+          avatar_url,
+          role_id
+        )
       )
     `,
     )
@@ -25,6 +37,26 @@ export async function getPosts(legionId) {
   if (error) {
     console.error("Error al obtener publicaciones:", error);
     return [];
+  }
+
+  return data;
+}
+
+export async function createPost({ legionId, userId, title, content }) {
+  const { data, error } = await supabase
+    .from("posts")
+    .insert({
+      legion_id: legionId,
+      user_id: userId,
+      title,
+      content,
+    })
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Error al crear publicación:", error);
+    return null;
   }
 
   return data;
