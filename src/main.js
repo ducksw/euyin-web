@@ -25,7 +25,7 @@ async function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
 
     try {
-        const registration = await navigator.serviceWorker.register("/service-worker.js");
+        const registration = await navigator.serviceWorker.register("./service-worker.js");
 
         console.log("SW registrado:", registration);
         console.log("Estado:", registration.active?.state);
