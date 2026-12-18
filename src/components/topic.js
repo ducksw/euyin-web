@@ -18,23 +18,23 @@ let repliesChannel = null;
 let refreshVersion = 0;
 
 function hasContent(html) {
-  if (!html) return false;
+    if (!html) return false;
 
-  const temp = document.createElement("div");
-  temp.innerHTML = html;
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
 
-  if (temp.querySelector("img, video, iframe, embed, object")) {
-    return true;
-  }
+    if (temp.querySelector("img, video, iframe, embed, object")) {
+        return true;
+    }
 
-  return temp.textContent.replace(/\u00A0/g, " ").trim().length > 0;
+    return temp.textContent.replace(/\u00A0/g, " ").trim().length > 0;
 }
 
 function renderReply(reply) {
-  const replyRole = updateRole(reply.users.role_id);
-  const createdAt = moment(reply.created_at).locale("es").fromNow();
+    const replyRole = updateRole(reply.users.role_id);
+    const createdAt = moment(reply.created_at).locale("es").fromNow();
 
-  return `
+    return `
     <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
       <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
 
@@ -78,50 +78,50 @@ function renderReply(reply) {
 }
 
 async function refreshReplies() {
-  const currentVersion = ++refreshVersion;
+    const currentVersion = ++refreshVersion;
 
-  try {
-    const posts = await getPosts(ID_EUYIN);
+    try {
+        const posts = await getPosts(ID_EUYIN);
 
-    if (currentVersion !== refreshVersion) return;
+        if (currentVersion !== refreshVersion) return;
 
-    const thread = posts.find((post) => post.id === id);
+        const thread = posts.find((post) => post.id === id);
 
-    if (!thread) return;
+        if (!thread) return;
 
-    reply_post.innerHTML = "";
+        reply_post.innerHTML = "";
 
-    thread.replies.forEach((reply) => {
-      reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
-    });
-  } catch (error) {
-    console.error("Error al actualizar respuestas:", error);
-  }
+        thread.replies.forEach((reply) => {
+            reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
+        });
+    } catch (error) {
+        console.error("Error al actualizar respuestas:", error);
+    }
 }
 
 const unsubscribeReplies = onRepliesUpdated(async () => {
-  console.log("Actualización local de respuestas");
-  await refreshReplies();
+    console.log("Actualización local de respuestas");
+    await refreshReplies();
 });
 
 async function viewThread(posts) {
-  const p = posts.find((item) => item.id === id);
+    const p = posts.find((item) => item.id === id);
 
-  if (!p) {
-    title_thread.innerHTML = "";
-    title_thread_topic.innerHTML = "";
-    thread_post.innerHTML = "";
-    reply_post.innerHTML = "";
-    thread_post_box.classList.add("d-none");
-    return;
-  }
+    if (!p) {
+        title_thread.innerHTML = "";
+        title_thread_topic.innerHTML = "";
+        thread_post.innerHTML = "";
+        reply_post.innerHTML = "";
+        thread_post_box.classList.add("d-none");
+        return;
+    }
 
-  const createdAt = moment(p.created_at).locale("es").fromNow();
-  const role = updateRole(p.users.role_id);
+    const createdAt = moment(p.created_at).locale("es").fromNow();
+    const role = updateRole(p.users.role_id);
 
-  title_thread.textContent = p.title;
+    title_thread.textContent = p.title;
 
-  title_thread_topic.innerHTML = `
+    title_thread_topic.innerHTML = `
     <div class="d-flex flex-column">
       <h1 style="font-size: 24px; font-weight: 700;">
         ${p.title}
@@ -137,14 +137,13 @@ async function viewThread(posts) {
     </div>
   `;
 
-  thread_post.innerHTML = "";
-  reply_post.innerHTML = "";
+    thread_post.innerHTML = "";
+    reply_post.innerHTML = "";
 
-  // Publicación principal
-  if (hasContent(p.content)) {
-    thread_post_box.classList.remove("d-none");
+    if (hasContent(p.content)) {
+        thread_post_box.classList.remove("d-none");
 
-    thread_post.innerHTML = `
+        thread_post.innerHTML = `
       <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
         <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
 
@@ -181,34 +180,34 @@ async function viewThread(posts) {
         </div>
       </div>
     `;
-  } else {
-    thread_post_box.classList.add("d-none");
-  }
+    } else {
+        thread_post_box.classList.add("d-none");
+    }
 
-  p.replies.forEach((reply) => {
-    reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
-  });
+    p.replies.forEach((reply) => {
+        reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
+    });
 }
 
 async function init() {
-  if (!id) return;
+    if (!id) return;
 
-  try {
-    const posts = await getPosts(ID_EUYIN);
+    try {
+        const posts = await getPosts(ID_EUYIN);
 
-    await viewThread(posts);
+        await viewThread(posts);
 
-    if (repliesChannel) {
-      await supabase.removeChannel(repliesChannel);
-      repliesChannel = null;
+        if (repliesChannel) {
+            await supabase.removeChannel(repliesChannel);
+            repliesChannel = null;
+        }
+
+        repliesChannel = listenReplies(id, async () => {
+            await refreshReplies();
+        });
+    } catch (error) {
+        console.error("Error al inicializar el thread:", error);
     }
-
-    repliesChannel = listenReplies(id, async () => {
-      await refreshReplies();
-    });
-  } catch (error) {
-    console.error("Error al inicializar el thread:", error);
-  }
 }
 
 init();
