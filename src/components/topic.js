@@ -1,4 +1,4 @@
-import { getPosts } from "../service/postService.js";
+import { getPostsReplies } from "../service/postService.js";
 import { ID_EUYIN } from "../utils/id_legion.js";
 import { updateColorRole, updateRole } from "../utils/updateRole.js";
 import { listenReplies } from "../service/postRealtime.js";
@@ -81,7 +81,7 @@ async function refreshReplies() {
     const currentVersion = ++refreshVersion;
 
     try {
-        const posts = await getPosts(ID_EUYIN);
+        const posts = await getPostsReplies(ID_EUYIN);
 
         if (currentVersion !== refreshVersion) return;
 
@@ -193,7 +193,7 @@ async function init() {
     if (!id) return;
 
     try {
-        const posts = await getPosts(ID_EUYIN);
+        const posts = await getPostsReplies(ID_EUYIN);
 
         await viewThread(posts);
 
