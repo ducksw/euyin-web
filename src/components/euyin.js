@@ -18,6 +18,16 @@ async function checkSession(authUser) {
     box_new_topics.style.display = "flex";
 }
 
+const DEFAULT_AVATAR = "../image/none.jpg";
+
+function getAvatar(url) {
+    const clean = typeof url === "string" ? url.trim() : "";
+    if (!clean || clean === "null" || clean === "undefined") {
+        return DEFAULT_AVATAR;
+    }
+    return clean;
+}
+
 function render_posts_list(posts) {
     if (!Array.isArray(posts) || posts.length === 0) {
         box_posts_list.innerHTML = "No hay temas publicados.";
@@ -31,6 +41,7 @@ function render_posts_list(posts) {
             const createdAt = moment(post.created_at).locale("es").fromNow();
 
             const repliesCount = post.replies?.length ?? 0;
+            const avatar = getAvatar(post.users.avatar_url);
 
             return `
                 <div class="d-flex flex-column">
@@ -41,7 +52,7 @@ function render_posts_list(posts) {
                                 <img
                                     style="width: 40px; height: 40px; object-fit: cover;"
                                     class="rounded"
-                                    src="${post.users.avatar_url}"
+                                    src="${avatar}"
                                     loading="lazy"
                                     alt="Avatar"
                                 >

@@ -37,45 +37,46 @@ function renderReply(reply) {
 
     return `
     <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
-      <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
+        <div class="d-flex flex-column flex-lg-row align-items-start gap-3 gap-lg-5">
 
-        <div
-          class="d-flex flex-column align-items-center flex-shrink-0"
-          style="min-width: 110px;"
-        >
-          <div class="d-flex flex-column align-items-center">
-            <a
-              href=""
-              class="text-decoration-none text-light text-center"
-              style="font-size: 18px; font-weight: bold;"
-            >
-              ${reply.users.name}
-            </a>
-
-            <span style="font-size: 13px;">
-              ${replyRole}
-            </span>
-          </div>
-
-          <img
-            style="width: 86px; height: 86px; object-fit: cover;"
-            class="rounded mt-3"
-            src="${reply.users.avatar_url}"
-            alt="Avatar"
+          <div
+            class="d-flex flex-row flex-lg-column align-items-center flex-shrink-0"
+            style="min-width: 110px;"
           >
-        </div>
+            <img
+              style="width: 86px; height: 86px; object-fit: cover;"
+              class="rounded order-0 order-lg-1 mt-0 mt-lg-3 mr-3 mr-lg-0 me-3 me-lg-0"
+              src="${reply.users.avatar_url}"
+              alt="Avatar"
+            >
 
-        <div class="flex-grow-1 min-w-0 text-break">
-          <small>${createdAt}</small>
+            <div class="d-flex flex-row flex-lg-column align-items-baseline align-items-lg-center order-1 order-lg-0" style="gap: 8px;">
+              <a
+                href=""
+                class="text-decoration-none text-light text-left text-start text-lg-center"
+                style="font-size: 18px; font-weight: bold;"
+              >
+                ${reply.users.name}
+              </a>
 
-          <div class="mt-3">
-            ${reply.content}
+              <span style="font-size: 13px;">
+                ${replyRole}
+              </span>
+            </div>
           </div>
-        </div>
 
+          <div class="flex-grow-1 min-w-0 text-break w-100">
+            <small>${createdAt}</small>
+
+            <div class="mt-2 mt-lg-3">
+              ${reply.content}
+            </div>
+          </div>
+
+        </div>
       </div>
-    </div>
-  `;
+    
+    `;
 }
 
 async function refreshReplies() {
@@ -145,41 +146,46 @@ async function viewThread(posts) {
         thread_post_box.classList.remove("d-none");
 
         thread_post.innerHTML = `
-      <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
-        <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
+            <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
+      <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
 
-          <div
-            class="d-flex flex-column align-items-center flex-shrink-0"
-            style="min-width: 110px;"
-          >
-            <div class="d-flex flex-column align-items-center">
-              <a
-                href=""
-                class="text-decoration-none text-light text-center"
-                style="font-size: 18px; font-weight: bold;"
-              >
-                ${p.users.name}
-              </a>
-
-              <span style="font-size: 13px;">
-                ${role}
-              </span>
-            </div>
-
-            <img
-              style="width: 86px; height: 86px; object-fit: cover;"
-              class="rounded mt-3"
-              src="${p.users.avatar_url}"
-              alt="Avatar"
+        <div
+          class="d-flex flex-column align-items-center flex-shrink-0"
+          style="min-width: 110px;"
+        >
+          <div class="d-flex flex-column align-items-center">
+            <a
+              href=""
+              class="text-decoration-none text-light text-center"
+              style="font-size: 18px; font-weight: bold;"
             >
+              ${p.users.name}
+            </a>
+
+            <span style="font-size: 13px;">
+              ${role}
+            </span>
           </div>
 
-          <div class="flex-grow-1 min-w-0 text-break">
+          <img
+            style="width: 86px; height: 86px; object-fit: cover;"
+            class="rounded mt-3"
+            src="${p.users.avatar_url}"
+            alt="Avatar"
+          >
+        </div>
+
+        <div class="flex-grow-1 min-w-0 text-break">
+          <small>${createdAt}</small>
+
+          <div class="mt-3">
             ${p.content}
           </div>
-
         </div>
+
       </div>
+    </div>
+
     `;
     } else {
         thread_post_box.classList.add("d-none");
