@@ -4,6 +4,7 @@ import { updateColorRole, updateRole } from "../utils/updateRole.js";
 import { listenReplies } from "../service/postRealtime.js";
 import { onRepliesUpdated } from "../service/threadEvents.js";
 import { supabase } from "../service/supabase.js";
+import { threadHeaderSkeleton, threadPostSkeleton, replySkeleton } from "../utils/skeleton.js";
 
 const params = new URLSearchParams(window.location.search);
 const id = params.get("thread");
@@ -190,6 +191,10 @@ async function viewThread(posts) {
 }
 
 async function init() {
+    title_thread_topic.innerHTML = threadHeaderSkeleton();
+    thread_post.innerHTML = threadPostSkeleton();
+    reply_post.innerHTML = replySkeleton(3);
+
     if (!id) return;
 
     try {

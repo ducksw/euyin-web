@@ -2,7 +2,9 @@ import { getPosts } from "../service/postService.js";
 import { ID_EUYIN } from "../utils/id_legion.js";
 import { updateColorRole } from "../utils/updateRole.js";
 import { supabase } from "../service/supabase.js";
-import { hasContent } from "../utils/has_content.js";
+
+import { postsListSkeleton } from "../utils/skeleton.js";
+// import { hasContent } from "../utils/has_content.js";
 
 const box_posts_list = document.getElementById("box_posts_list");
 const box_new_topics = document.getElementById("box_new_topics");
@@ -98,6 +100,8 @@ async function loadPosts() {
 loadPosts();
 
 async function init() {
+    box_posts_list.innerHTML = postsListSkeleton();
+
     const {
         data: { session },
     } = await supabase.auth.getSession();
