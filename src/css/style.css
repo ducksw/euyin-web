@@ -647,6 +647,13 @@ body {
         width: 45px;
     }
 
+    .profile_user_name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+    }
+
     /* #btn_logout {
         display: none;
     } */

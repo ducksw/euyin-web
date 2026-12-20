@@ -98,7 +98,7 @@ async function renderUser(authUser) {
       <img class="image_profile rounded" src="${user.avatar_url}">
     </div>
 
-    <span style="font-size: 13px;">${user.name}</span>
+    <span class="profile_user_name" style="font-size: 13px;">${user.name}</span>
 
     <div class="d-flex" style="margin-left: 5px;">
       <a href="#" id="btn_logout" class="border border-dark rounded" style="padding: 3px;">
