@@ -14,11 +14,13 @@ header.innerHTML = `
             <span class="title-web">IMPERIO EUYIN</span>
             </div>
             <div class="d-flex gap-2 align-items-center" id="nav">
-            <a href="./index.html" class="nav-link-header">Principal</a>
-            <a href="./loboshambrientos.html" class="nav-link-header">Lobos Hambrientos</a>
-            <a href="./dibujos.html" class="nav-link-header">Dibujos</a>
-            <a href="#" onclick="warning(event)" class="nav-link-header">Chat</a>
-            <a href="./admins.html" class="nav-link-header">Admins</a>
+            <a href="./" class="nav-link-header">Principal</a>
+            <a href="#" class="nav-link-header">Leaderboards</a>
+            <a href="#" class="nav-link-header">Dibujos</a>
+            <a href="#" class="nav-link-header">Bans</a>
+            <a href="#" class="nav-link-header">Clubs</a>
+            <a href="#" class="nav-link-header">Download</a>
+            <a href="#" class="nav-link-header">Staff</a>
             </div>
         </div>
 
