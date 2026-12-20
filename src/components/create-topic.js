@@ -11,50 +11,50 @@ const textEditor = TextEditor();
 editorContainer.append(textEditor);
 
 function normalizeEditorHTML(html) {
-  if (!html) return null;
+    if (!html) return null;
 
-  const temp = document.createElement("div");
-  temp.innerHTML = html;
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
 
-  if (temp.querySelector("img, video, iframe, embed, object")) {
-    return html;
-  }
+    if (temp.querySelector("img, video, iframe, embed, object")) {
+        return html;
+    }
 
-  const cleanText = temp.textContent.replace(/\u00A0/g, " ").trim();
+    const cleanText = temp.textContent.replace(/\u00A0/g, " ").trim();
 
-  return cleanText.length > 0 ? html : null;
+    return cleanText.length > 0 ? html : null;
 }
 
 async function createa_post() {
-  const html = textEditor.getHTML();
-  // const plainText = textEditor.getText().trim();
-  const title = input_title.value.trim();
+    const html = textEditor.getHTML();
+    // const plainText = textEditor.getText().trim();
+    const title = input_title.value.trim();
 
-  if (!title) {
-    console.warn("El título está vacío");
-    return;
-  }
+    if (!title) {
+        console.warn("El título está vacío");
+        return;
+    }
 
-  // if (!plainText) {
-  //   console.warn("El contenido está vacío");
-  //   return;
-  // }
+    // if (!plainText) {
+    //   console.warn("El contenido está vacío");
+    //   return;
+    // }
 
-  const normalizedContent = normalizeEditorHTML(html);
+    const normalizedContent = normalizeEditorHTML(html);
 
-  const userId = await getUserId();
-  if (!userId) return;
+    const userId = await getUserId();
+    if (!userId) return;
 
-  const post = await createPost({
-    legionId: ID_EUYIN,
-    userId,
-    title,
-    content: normalizedContent,
-  });
+    const post = await createPost({
+        legionId: ID_EUYIN,
+        userId,
+        title,
+        content: normalizedContent,
+    });
 
-  if (!post) return;
+    if (!post) return;
 
-  console.log("Publicación creada:", post);
+    console.log("Publicación creada:", post);
 }
 
 btn_post.onclick = createa_post;

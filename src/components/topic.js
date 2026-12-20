@@ -15,6 +15,8 @@ const thread_post = document.getElementById("thread_post");
 const reply_post = document.getElementById("reply_post");
 const thread_post_box = document.getElementById("thread_post_box");
 
+const box_editor_reply = document.getElementById("box_editor_reply");
+
 let repliesChannel = null;
 let refreshVersion = 0;
 
@@ -124,20 +126,20 @@ async function viewThread(posts) {
     title_thread.textContent = p.title;
 
     title_thread_topic.innerHTML = `
-    <div class="d-flex flex-column">
-      <h1 style="font-size: 24px; font-weight: 700;">
-        ${p.title}
-      </h1>
+      <div class="d-flex flex-column">
+        <h1 style="font-size: 24px; font-weight: 700;">
+          ${p.title}
+        </h1>
 
-      <span style="font-size: 13px;">
-        Por
-        <span style="color: ${updateColorRole(p.users.role_id)}">
-          ${p.users.name}
-        </span>,
-        <span>${createdAt}</span>
-      </span>
-    </div>
-  `;
+        <span style="font-size: 13px;">
+          Por
+          <span style="color: ${updateColorRole(p.users.role_id)}">
+            ${p.users.name}
+          </span>,
+          <span>${createdAt}</span>
+        </span>
+      </div>
+    `;
 
     thread_post.innerHTML = "";
     reply_post.innerHTML = "";
@@ -196,6 +198,15 @@ async function viewThread(posts) {
     });
 }
 
+async function checkSession(authUser) {
+    if (!authUser) {
+        box_editor_reply.style.display = "none";
+        return;
+    }
+
+    box_editor_reply.style.display = "flex";
+}
+
 async function init() {
     title_thread_topic.innerHTML = threadHeaderSkeleton();
     thread_post.innerHTML = threadPostSkeleton();
@@ -205,6 +216,11 @@ async function init() {
 
     try {
         const posts = await getPostsReplies(ID_EUYIN);
+
+        const {
+            data: { session },
+        } = await supabase.auth.getSession();
+        checkSession(session?.user ?? null);
 
         await viewThread(posts);
 
@@ -220,5 +236,9 @@ async function init() {
         console.error("Error al inicializar el thread:", error);
     }
 }
+
+supabase.auth.onAuthStateChange((event, session) => {
+    checkSession(session?.user ?? null);
+});
 
 init();

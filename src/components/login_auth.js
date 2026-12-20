@@ -1,28 +1,24 @@
 import { supabase } from "../service/supabase.js";
 
 async function signInWithGoogle() {
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.origin
+    const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+            redirectTo: window.location.origin,
+        },
+    });
+
+    if (error) {
+        console.error(error.message);
     }
-  });
-
-  if (error) {
-    console.error(error.message);
-  }
-
 }
 
 async function logOut() {
-  const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
 
-  if (error) {
-    console.error(error.message);
-  }
+    if (error) {
+        console.error(error.message);
+    }
 }
 
-export {
-  signInWithGoogle,
-  logOut
-}
+export { signInWithGoogle, logOut };

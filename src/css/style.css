@@ -638,4 +638,16 @@ body {
         width: 30px;
         height: 30px;
     }
+
+    .title-web {
+        font-size: 15px;
+    }
+
+    #icon {
+        width: 45px;
+    }
+
+    /* #btn_logout {
+        display: none;
+    } */
 }

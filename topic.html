@@ -1,20 +1,18 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
     <link rel="stylesheet" href="src/css/style.css" />
     <link rel="stylesheet" href="src/css/text-editor.css" />
     <link rel="shortcut icon" href="./src/image/icon-color.png" type="image/x-icon" />
     <title>IMPERIO EUYIN</title>
-  </head>
-  <body>
+</head>
+
+<body>
     <!-- HEADER DEFAULT -->
     <header id="header" class="d-flex gap-2 justify-content-between bg-prin p-2"></header>
 
@@ -22,48 +20,47 @@
     <header id="header_mobile" class="mb-3 bg-prin border-custom-bottom p-2"></header>
 
     <div class="d-flex gap-2 bg bg-prin p-3 rounded-custom mb-3 small border-custom-bottom" style="color: grey">
-      <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none" style="color: grey">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 1024 1024">
-          <path d="M0 0h1024v1024H0z" fill="none" />
-          <path
-            fill="currentColor"
-            d="M946.5 505L534.6 93.4a31.93 31.93 0 0 0-45.2 0L77.5 505c-12 12-18.8 28.3-18.8 45.3c0 35.3 28.7 64 64 64h43.4V908c0 17.7 14.3 32 32 32H448V716h112v224h265.9c17.7 0 32-14.3 32-32V614.3h43.4c17 0 33.3-6.7 45.3-18.8c24.9-25 24.9-65.5-.1-90.5"
-          />
-        </svg>
-        <span>Principal</span>
-      </a>
-      <span>›</span>
-      <a href="euyin.html" class="text-decoration-none" style="color: grey">Euyin</a>
-      <span>›</span>
-      <span class="fw-bold" id="title_thread"></span>
+        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none" style="color: grey">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 1024 1024">
+                <path d="M0 0h1024v1024H0z" fill="none" />
+                <path fill="currentColor"
+                    d="M946.5 505L534.6 93.4a31.93 31.93 0 0 0-45.2 0L77.5 505c-12 12-18.8 28.3-18.8 45.3c0 35.3 28.7 64 64 64h43.4V908c0 17.7 14.3 32 32 32H448V716h112v224h265.9c17.7 0 32-14.3 32-32V614.3h43.4c17 0 33.3-6.7 45.3-18.8c24.9-25 24.9-65.5-.1-90.5" />
+            </svg>
+            <span>Principal</span>
+        </a>
+        <span>›</span>
+        <a href="euyin.html" class="text-decoration-none" style="color: grey">Euyin</a>
+        <span>›</span>
+        <span class="fw-bold" id="title_thread"></span>
     </div>
 
     <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
-      <div id="title_thread_topic"></div>
+        <div id="title_thread_topic"></div>
     </div>
 
     <div class="d-none mt-3" id="thread_post_box">
-      <div id="thread_post" class="d-flex flex-column gap-3"></div>
+        <div id="thread_post" class="d-flex flex-column gap-3"></div>
     </div>
 
     <div class="mt-3">
-      <div id="reply_post" class="d-flex flex-column gap-3"></div>
+        <div id="reply_post" class="d-flex flex-column gap-3"></div>
     </div>
 
-    <div class="bg bg-prin mt-3 p-3 rounded-custom border-custom-bottom">
-      <div id="editor" class="w-100"></div>
-      <a href="#osi" id="btn_reply">Reply</a>
+    <div class="bg flex-column bg-prin mt-3 p-3 rounded-custom border-custom-bottom" id="box_editor_reply">
+        <div id="editor" class="w-100"></div>
+        <div class="d-flex justify-content-end mt-3">
+            <a href="#osi" id="btn_reply" class="text-decoration-none btn btn-success">Publicar</a>
+        </div>
     </div>
 
     <script type="module" src="./src/components/header.js"></script>
     <script type="module" src="./src/components/topic.js"></script>
     <script type="module" src="./src/components/reply-thread.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/locale/es.min.js"></script>
-  </body>
+</body>
+
 </html>
