@@ -12,6 +12,8 @@ import { updateRole } from "./utils/updateRole.js";
 import { ID_EUYIN } from "./utils/id_legion.js";
 import { hasContent } from "./utils/has_content.js";
 
+import { updateColorRole } from "./utils/updateRole.js";
+
 // ELEMENTOS DOM
 const box_new_users = document.getElementById("box_new_users");
 const topics_euyin = document.getElementById("topics_euyin");
@@ -20,6 +22,8 @@ const posts_euyin = document.getElementById("posts_euyin");
 const cant_stats_posts = document.getElementById("cant_stats_posts");
 const cant_stats_replies = document.getElementById("cant_stats_replies");
 const cant_stats_users = document.getElementById("cant_stats_users");
+
+const recent_activity_euyin = document.getElementById("recent_activity_euyin");
 
 async function registerServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
@@ -82,6 +86,24 @@ function render_new_users(users) {
     }
 }
 
+async function recent_activity(posts) {
+    const view_activity = posts.map((post) => {
+        const rl = updateColorRole(post.users.role_id);
+        const created_at = moment(post.created_at).locale("es").fromNow();
+
+        return `
+            <div class="d-flex flex-column"> 
+                <a href="./topic.html?thread=${post.id}" class="text-decoration-none" style="width: fit-content;"><b class="info_recent" style="font-size: 14px;">${post.title}</b></a>
+                <div class="info_recent">
+                    Por <span style="color: ${rl};">${post.users.name}</span>, <span>${created_at}</span>
+                </div>
+            </div>
+        `;
+    });
+
+    recent_activity_euyin.innerHTML = view_activity;
+}
+
 // INICIALIZAR APLICACIÓN
 async function init() {
     box_new_users.innerHTML = usersSkeleton();
@@ -100,6 +122,9 @@ async function init() {
             cant_stats_posts.textContent = posts.length;
             cant_stats_replies.textContent = replies.length + cantidadConContent;
             cant_stats_users.textContent = users.length;
+
+            const post_recent = [...posts].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 1);
+            recent_activity(post_recent);
         }
 
         if (users) {

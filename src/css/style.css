@@ -560,6 +560,11 @@ body {
     font-size: 13px;
 }
 
+.info_recent {
+    color: white;
+    font-style: normal;
+}
+
 /* Respeta la preferencia de movimiento */
 @media (prefers-reduced-motion: reduce) {
     .skeleton::after {
@@ -652,6 +657,10 @@ body {
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100px;
+    }
+
+    .recent_activity {
+        min-width: 0px !important;
     }
 
     /* #btn_logout {
