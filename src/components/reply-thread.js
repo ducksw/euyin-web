@@ -12,6 +12,10 @@ const btn_reply = document.getElementById("btn_reply");
 const replyEditor = TextEditor();
 replyEditorContainer.append(replyEditor);
 
+// =====================================
+// NORMALIZAR CONTENIDO
+// =====================================
+
 function getNormalizedReplyHTML(html) {
     if (!html) return null;
 
@@ -27,6 +31,10 @@ function getNormalizedReplyHTML(html) {
     return cleanText.length > 0 ? html : null;
 }
 
+// =====================================
+// PUBLICAR RESPUESTA
+// =====================================
+
 async function handleReplySubmit() {
     if (!threadId) {
         console.warn("No se encontró el ID del tema");
@@ -36,9 +44,12 @@ async function handleReplySubmit() {
     const rawHtml = replyEditor.getHTML();
     const content = getNormalizedReplyHTML(rawHtml);
 
-    if (!content) {
-        alert("DEBES ESCRIBIR ALGO");
-        console.log("La respuesta no puede estar vacía");
+    // OBTENER IMAGEN
+    const image = replyEditor.getImage();
+
+    // PERMITIR TEXTO O IMAGEN
+    if (!content && !image) {
+        alert("DEBES ESCRIBIR ALGO O ADJUNTAR UNA IMAGEN");
         return;
     }
 
@@ -52,19 +63,32 @@ async function handleReplySubmit() {
         const reply = await createReply({
             postId: threadId,
             userId,
-            content,
+            content: content || "",
+            image,
         });
 
-        if (!reply) return;
+        if (!reply) {
+            alert("No se pudo publicar la respuesta");
+            return;
+        }
 
         console.log("Respuesta publicada:", reply);
 
+        // LIMPIAR EDITOR
+        replyEditor.clear();
+
+        // ACTUALIZAR RESPUESTAS
         notifyRepliesUpdated();
     } catch (error) {
         console.error("Error al publicar respuesta:", error);
+        alert(error.message || "Ocurrió un error al publicar");
     } finally {
         btn_reply.disabled = false;
     }
 }
+
+// =====================================
+// EVENTO DEL BOTÓN
+// =====================================
 
 btn_reply.onclick = handleReplySubmit;

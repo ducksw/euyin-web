@@ -588,6 +588,62 @@ body {
     line-height: 1.2;
 }
 
+.text-editor-image-preview {
+    margin-top: 12px;
+}
+
+.text-editor-image-item {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+}
+
+.text-editor-image-item img {
+    display: block;
+    width: auto;
+    max-width: 200px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.text-editor-image-item .remove-image {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+.text-editor-image-item .remove-image:hover {
+    background: #b91c1c;
+}
+
+.thread-attached-image {
+    display: block;
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: zoom-in;
+    border: 1px solid #333;
+    transition: max-height 0.25s ease;
+}
+
+/* Imagen expandida */
+.thread-attached-image.expanded {
+    max-height: none;
+    cursor: zoom-out;
+}
+
 /* Respeta la preferencia de movimiento */
 @media (prefers-reduced-motion: reduce) {
     .skeleton::after {

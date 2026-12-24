@@ -10,6 +10,10 @@ const input_title = document.getElementById("input_title");
 const textEditor = TextEditor();
 editorContainer.append(textEditor);
 
+// =====================================
+// NORMALIZAR CONTENIDO
+// =====================================
+
 function normalizeEditorHTML(html) {
     if (!html) return null;
 
@@ -25,36 +29,69 @@ function normalizeEditorHTML(html) {
     return cleanText.length > 0 ? html : null;
 }
 
-async function createa_post() {
-    const html = textEditor.getHTML();
-    // const plainText = textEditor.getText().trim();
-    const title = input_title.value.trim();
+// =====================================
+// CREAR PUBLICACIÓN
+// =====================================
 
+async function createa_post() {
+    const title = input_title.value.trim();
+    const html = textEditor.getHTML();
+
+    // OBTENER IMAGEN
+    const image = textEditor.getImage();
+
+    // VALIDAR TÍTULO
     if (!title) {
-        console.warn("El título está vacío");
+        alert("Debes escribir un título");
+        input_title.focus();
         return;
     }
 
-    // if (!plainText) {
-    //   console.warn("El contenido está vacío");
-    //   return;
-    // }
-
+    // NORMALIZAR CONTENIDO
     const normalizedContent = normalizeEditorHTML(html);
 
+    // PERMITIR TEXTO O IMAGEN
+    // if (!normalizedContent && !image) {
+    //     alert("Debes escribir algo o adjuntar una imagen");
+    //     return;
+    // }
+
+    // OBTENER USUARIO
     const userId = await getUserId();
+
     if (!userId) return;
 
-    const post = await createPost({
-        legionId: ID_EUYIN,
-        userId,
-        title,
-        content: normalizedContent,
-    });
+    btn_post.disabled = true;
 
-    if (!post) return;
+    try {
+        const post = await createPost({
+            legionId: ID_EUYIN,
+            userId,
+            title,
+            content: normalizedContent || "",
+            image,
+        });
 
-    console.log("Publicación creada:", post);
+        if (!post) {
+            alert("No se pudo crear la publicación");
+            return;
+        }
+
+        console.log("Publicación creada:", post);
+
+        // LIMPIAR CAMPOS
+        input_title.value = "";
+        textEditor.clear();
+    } catch (error) {
+        console.error("Error al crear publicación:", error);
+        alert(error.message || "Ocurrió un error al publicar");
+    } finally {
+        btn_post.disabled = false;
+    }
 }
+
+// =====================================
+// EVENTO DEL BOTÓN
+// =====================================
 
 btn_post.onclick = createa_post;
