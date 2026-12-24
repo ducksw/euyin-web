@@ -1,6 +1,11 @@
 import { getUserProfile } from "../service/userService.js";
-import { isUserOnline } from "../utils/userOnline.js";
 import { listenUserStatus } from "../service/userRealtime.js";
+import { getReplies } from "../service/replyService.js";
+import { getPosts } from "../service/postService.js";
+
+import { hasContent } from "../utils/has_content.js";
+import { ID_EUYIN } from "../utils/id_legion.js";
+import { isUserOnline } from "../utils/userOnline.js";
 import { updateRole } from "../utils/updateRole.js";
 import { profileSkeleton } from "../utils/skeleton.js";
 
@@ -17,49 +22,49 @@ const nav_user_name = document.getElementById("nav_user_name");
 nav_user_name.innerHTML = `${username}`;
 
 function updateUserStatus(lastSeen) {
-  const estado_user = document.getElementById("estado_user");
-  const circle = document.getElementById("circle_status");
-  const last_seen_element = document.getElementById("last_seen_user");
+    const estado_user = document.getElementById("estado_user");
+    const circle = document.getElementById("circle_status");
+    const last_seen_element = document.getElementById("last_seen_user");
 
-  const online = isUserOnline(lastSeen);
+    const online = isUserOnline(lastSeen);
 
-  if (estado_user) {
-    estado_user.textContent = online ? "En línea" : "Desconectado";
+    if (estado_user) {
+        estado_user.textContent = online ? "En línea" : "Desconectado";
 
-    estado_user.classList.toggle("online", online);
-    estado_user.classList.toggle("offline", !online);
-  }
+        estado_user.classList.toggle("online", online);
+        estado_user.classList.toggle("offline", !online);
+    }
 
-  if (circle) {
-    circle.classList.toggle("online", online);
-    circle.classList.toggle("offline", !online);
-  }
+    if (circle) {
+        circle.classList.toggle("online", online);
+        circle.classList.toggle("offline", !online);
+    }
 
-  if (last_seen_element) {
-    last_seen_element.textContent = online ? "En este momento" : lastSeen ? moment(lastSeen).locale("es").fromNow() : "";
-  }
+    if (last_seen_element) {
+        last_seen_element.textContent = online ? "En este momento" : lastSeen ? moment(lastSeen).locale("es").fromNow() : "";
+    }
 }
 
 function renderProfile(user) {
-  box_profile.innerHTML = "";
+    box_profile.innerHTML = "";
 
-  let pv = "";
+    let pv = "";
 
-  const role = updateRole(user.role_id);
-  currentLastSeen = user.last_seen;
-  console.log("Current Last Seen:", currentLastSeen);
+    const role = updateRole(user.role_id);
+    currentLastSeen = user.last_seen;
+    console.log("Current Last Seen:", currentLastSeen);
 
-  if (user.is_private == false) {
-    pv = "Público";
-  } else {
-    pv = "Privado";
-  }
+    if (user.is_private == false) {
+        pv = "Público";
+    } else {
+        pv = "Privado";
+    }
 
-  const joined_user = moment(user.created_at).locale("es").format("MMMM D, YYYY");
+    const joined_user = moment(user.created_at).locale("es").format("MMMM D, YYYY");
 
-  let imp_id = `#${String(user.imperio_id).padStart(4, "0")}`;
+    let imp_id = `#${String(user.imperio_id).padStart(4, "0")}`;
 
-  box_profile.innerHTML = `
+    box_profile.innerHTML = `
     <div class="d-flex w-100 header_profile bg-prin">
       <div class="d-flex w-100 align-items-center gap-2">
 
@@ -87,7 +92,7 @@ function renderProfile(user) {
     <div class="info_data">
       <div class="d-flex flex-column">
         <b>POSTS</b>
-        <span>0</span>
+        <span id="cant_posts">0</span>
       </div>
       <div class="line"></div>
       <div class="d-flex flex-column">
@@ -117,40 +122,52 @@ function renderProfile(user) {
     </div>
   `;
 
-  updateUserStatus(currentLastSeen);
-
-  if (statusInterval) {
-    clearInterval(statusInterval);
-  }
-
-  statusInterval = setInterval(() => {
     updateUserStatus(currentLastSeen);
-  }, 5000);
 
-  if (unsubscribeStatus) unsubscribeStatus();
+    if (statusInterval) {
+        clearInterval(statusInterval);
+    }
 
-  unsubscribeStatus = listenUserStatus(user.id, (lastSeen) => {
-    currentLastSeen = lastSeen;
-    updateUserStatus(currentLastSeen);
-  });
+    statusInterval = setInterval(() => {
+        updateUserStatus(currentLastSeen);
+    }, 5000);
+
+    if (unsubscribeStatus) unsubscribeStatus();
+
+    unsubscribeStatus = listenUserStatus(user.id, (lastSeen) => {
+        currentLastSeen = lastSeen;
+        updateUserStatus(currentLastSeen);
+    });
 }
 
 async function init() {
-  box_profile.innerHTML = profileSkeleton();
+    box_profile.innerHTML = profileSkeleton();
 
-  if (!username) {
-    box_profile.textContent = "Perfil no especificado.";
-    return;
-  }
+    if (!username) {
+        box_profile.textContent = "Perfil no especificado.";
+        return;
+    }
 
-  const user = await getUserProfile(username);
+    const user = await getUserProfile(username);
 
-  if (!user) {
-    box_profile.textContent = "No se encontró este perfil.";
-    return;
-  }
+    if (!user) {
+        box_profile.textContent = "No se encontró este perfil.";
+        return;
+    }
 
-  renderProfile(user);
+    renderProfile(user);
+
+    const replies = await getReplies();
+    const posts = await getPosts(ID_EUYIN);
+
+    const repliesContent = replies.filter((replies_user_id) => replies_user_id.user_id == user.id);
+    const postUser = posts.filter((post) => post.users.id == user.id);
+    const postsWithContent = postUser.filter((post) => hasContent(post.content));
+
+    // CONTANDO LOS TEMAS CON PUBLICACIONES + LAS RESPUESTAS DE CADA TEMA
+    const all_posts = repliesContent.length + postsWithContent.length;
+
+    cant_posts.textContent = all_posts;
 }
 
 init();

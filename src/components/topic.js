@@ -19,6 +19,7 @@ const box_editor_reply = document.getElementById("box_editor_reply");
 
 let repliesChannel = null;
 let refreshVersion = 0;
+let hasMainPost = false;
 
 function hasContent(html) {
     if (!html) return false;
@@ -33,12 +34,93 @@ function hasContent(html) {
     return temp.textContent.replace(/\u00A0/g, " ").trim().length > 0;
 }
 
-function renderReply(reply) {
+function sortRepliesAsc(replies = []) {
+    return [...replies].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+}
+
+function escapeHtml(text = "") {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function extractPlainText(html = "") {
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
+    return temp.textContent.replace(/\s+/g, " ").trim();
+}
+
+function ensureQuoteStyles() {
+    if (document.getElementById("forum-quote-style")) return;
+
+    const style = document.createElement("style");
+    style.id = "forum-quote-style";
+    style.textContent = `
+      .reply-content blockquote,
+      #box_editor_reply blockquote,
+      [contenteditable="true"] blockquote {
+        background: #1b1f27 !important;
+        background-color: #1b1f27 !important;
+        border-left: 3px solid #6c757d !important;
+        border-radius: 6px !important;
+        padding: 10px 14px !important;
+        margin: 0 0 12px 0 !important;
+        color: #dee2e6 !important;
+      }
+      .reply-content blockquote > p:first-child,
+      #box_editor_reply blockquote > p:first-child,
+      [contenteditable="true"] blockquote > p:first-child {
+        font-weight: 700;
+        font-size: 13px;
+        color: #f8f9fa;
+        margin: 0 0 4px 0;
+      }
+      .reply-content blockquote > p:last-child,
+      #box_editor_reply blockquote > p:last-child,
+      [contenteditable="true"] blockquote > p:last-child {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    `;
+    document.head.appendChild(style);
+}
+
+function renderActionBar({ targetType, targetId, authorName, postNumber }) {
+    return `
+      <div class="d-flex justify-content-between align-items-center pt-3 mt-4">
+        <div class="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-dark border border-secondary border-opacity-25 px-3 py-1 rounded-pill"
+            data-action="react"
+            data-target-type="${targetType}"
+            data-target-id="${targetId}"
+          >
+            Reaccionar
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-sm btn-link text-light text-decoration-none p-0"
+          data-action="quote"
+          data-target-type="${targetType}"
+          data-target-id="${targetId}"
+          data-author="${escapeHtml(authorName)}"
+          data-post-number="${postNumber}"
+        >
+          Responder
+        </button>
+      </div>
+    `;
+}
+
+function renderReply(reply, index, startNumber = 1) {
     const replyRole = updateRole(reply.users.role_id);
     const createdAt = moment(reply.created_at).locale("es").fromNow();
+    const postNumber = startNumber + index;
 
     return `
-    <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
+    <div class="bg bg-prin p-3 rounded-custom border-custom-bottom" data-reply-id="${reply.id ?? ""}">
         <div class="d-flex flex-column flex-lg-row align-items-start gap-3 gap-lg-5">
 
           <div
@@ -47,16 +129,15 @@ function renderReply(reply) {
           >
             <img
               style="width: 86px; height: 86px; object-fit: cover;"
-              class="rounded order-0 order-lg-1 mt-0 mt-lg-3 mr-3 mr-lg-0 me-3 me-lg-0"
+              class="rounded avatar_topic order-0 order-lg-1 mt-0 mt-lg-3 mr-3 mr-lg-0 me-3 me-lg-0"
               src="${reply.users.avatar_url}"
               alt="Avatar"
             >
 
-            <div class="d-flex flex-row flex-lg-column align-items-baseline align-items-lg-center order-1 order-lg-0" style="gap: 8px;">
+            <div class="d-flex flex-row flex-lg-column align-items-baseline align-items-lg-center order-1 order-lg-0 data_topic">
               <a
                 href=""
-                class="text-decoration-none text-light text-left text-start text-lg-center"
-                style="font-size: 18px; font-weight: bold;"
+                class="text-decoration-none text-light text-left text-start text-lg-center name_topic"
               >
                 ${reply.users.name}
               </a>
@@ -67,18 +148,56 @@ function renderReply(reply) {
             </div>
           </div>
 
-          <div class="flex-grow-1 min-w-0 text-break w-100">
-            <small>${createdAt}</small>
+          <div class="flex-grow-1 min-w-0 text-break w-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="d-flex align-items-center" style="font-size: 13px; gap: 7px; color: darkgrey;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m15 16l-2.414-2.414A2 2 0 0 1 12 12.172V6" />
+                    </g>
+                  </svg>
 
-            <div class="mt-2 mt-lg-3">
-              ${reply.content}
+                  Publicado ${createdAt}
+                </span>
+                <span class="small fw-bold d-lg-none" style="color: #777;">#${postNumber}</span>
+              </div>
+
+              <div class="mt-2 mt-lg-3 reply-content">
+                ${reply.content}
+              </div>
             </div>
+
+            ${renderActionBar({
+                targetType: "reply",
+                targetId: reply.id ?? "",
+                authorName: reply.users.name,
+                postNumber,
+            })}
+          </div>
+
+          <div class="small fw-bold d-none d-lg-block" style="color: #777;">
+            #${postNumber}
           </div>
 
         </div>
       </div>
-    
     `;
+}
+
+function renderReplies(replies, scrollToEnd = false, hasThreadPost = hasMainPost) {
+    reply_post.innerHTML = "";
+    const startNumber = hasThreadPost ? 2 : 1;
+
+    sortRepliesAsc(replies).forEach((reply, index) => {
+        reply_post.insertAdjacentHTML("beforeend", renderReply(reply, index, startNumber));
+    });
+
+    if (scrollToEnd) {
+        reply_post.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
 }
 
 async function refreshReplies() {
@@ -93,11 +212,8 @@ async function refreshReplies() {
 
         if (!thread) return;
 
-        reply_post.innerHTML = "";
-
-        thread.replies.forEach((reply) => {
-            reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
-        });
+        hasMainPost = hasContent(thread.content);
+        renderReplies(thread.replies, true, hasMainPost);
     } catch (error) {
         console.error("Error al actualizar respuestas:", error);
     }
@@ -108,10 +224,81 @@ const unsubscribeReplies = onRepliesUpdated(async () => {
     await refreshReplies();
 });
 
+function buildQuoteBlockHtml(authorName, quoteText) {
+    return `<blockquote><p>${escapeHtml(authorName)} wrote:</p><p>${escapeHtml(quoteText)}</p></blockquote><p><br></p>`;
+}
+
+function insertQuoteIntoEditor(authorName, quoteText) {
+    ensureQuoteStyles();
+
+    const editable = box_editor_reply?.querySelector('[contenteditable="true"]');
+    const textarea = box_editor_reply?.querySelector("textarea");
+    const quoteHtml = buildQuoteBlockHtml(authorName, quoteText);
+    const quotePlain = `${authorName} wrote:\n${quoteText}\n\n`;
+
+    if (editable) {
+        const alreadyQuoted = Array.from(editable.querySelectorAll("blockquote")).some((bq) => bq.textContent.includes(`${authorName} wrote:`) && bq.textContent.includes(quoteText));
+        if (alreadyQuoted) {
+            box_editor_reply?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = quoteHtml;
+
+        const afterPara = wrapper.lastElementChild || document.createElement("p");
+        const blockquote = wrapper.firstElementChild;
+
+        editable.focus();
+        editable.prepend(afterPara);
+        if (blockquote) {
+            editable.prepend(blockquote);
+        }
+        editable.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (textarea) {
+        if (!textarea.value.includes(quotePlain.trim())) {
+            textarea.value = `${quotePlain}${textarea.value}`;
+            textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+    }
+
+    box_editor_reply?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function handlePostActions(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const card = button.closest("[data-reply-id], [data-post-id]");
+    const contentEl = card?.querySelector(".reply-content");
+    const authorName = button.dataset.author ?? "";
+
+    if (action === "react") {
+        button.classList.toggle("active");
+        button.dispatchEvent(
+            new CustomEvent("thread:react", {
+                bubbles: true,
+                detail: {
+                    targetType: button.dataset.targetType,
+                    targetId: button.dataset.targetId,
+                    active: button.classList.contains("active"),
+                },
+            }),
+        );
+    }
+
+    if (action === "quote") {
+        const snippet = extractPlainText(contentEl?.innerHTML ?? "").slice(0, 300);
+        insertQuoteIntoEditor(authorName, snippet);
+    }
+}
+
 async function viewThread(posts) {
     const p = posts.find((item) => item.id === id);
 
     if (!p) {
+        hasMainPost = false;
         title_thread.innerHTML = "";
         title_thread_topic.innerHTML = "";
         thread_post.innerHTML = "";
@@ -127,7 +314,7 @@ async function viewThread(posts) {
 
     title_thread_topic.innerHTML = `
       <div class="d-flex flex-column">
-        <h1 style="font-size: 24px; font-weight: 700;">
+        <h1 class="title_topic" style="font-size: 24px; font-weight: 700;">
           ${p.title}
         </h1>
 
@@ -144,58 +331,76 @@ async function viewThread(posts) {
     thread_post.innerHTML = "";
     reply_post.innerHTML = "";
 
-    if (hasContent(p.content)) {
+    hasMainPost = hasContent(p.content);
+
+    if (hasMainPost) {
         thread_post_box.classList.remove("d-none");
 
         thread_post.innerHTML = `
-            <div class="bg bg-prin p-3 rounded-custom border-custom-bottom">
-      <div class="d-flex flex-column flex-md-row align-items-start gap-4 gap-md-5">
+            <div class="bg bg-prin p-3 rounded-custom border-custom-bottom" data-post-id="${p.id ?? ""}">
+                <div class="d-flex flex-column flex-lg-row align-items-start gap-3 gap-lg-5">
 
-        <div
-          class="d-flex flex-column align-items-center flex-shrink-0"
-          style="min-width: 110px;"
-        >
-          <div class="d-flex flex-column align-items-center">
-            <a
-              href=""
-              class="text-decoration-none text-light text-center"
-              style="font-size: 18px; font-weight: bold;"
-            >
-              ${p.users.name}
-            </a>
+                <div class="d-flex flex-row flex-lg-column align-items-center flex-shrink-0" style="min-width: 110px;">
+                    <img
+                    style="width: 86px; height: 86px; object-fit: cover;"
+                    class="rounded avatar_topic order-0 order-lg-1 mt-0 mt-lg-3 mr-3 mr-lg-0 me-3 me-lg-0"
+                    src="${p.users.avatar_url}"
+                    alt="Avatar"
+                    >
 
-            <span style="font-size: 13px;">
-              ${role}
-            </span>
-          </div>
+                    <div class="d-flex flex-row flex-lg-column align-items-baseline align-items-lg-center order-1 order-lg-0 data_topic">
+                    <a href="" class="text-decoration-none text-light text-left text-start text-lg-center name_topic">
+                        ${p.users.name}
+                    </a>
 
-          <img
-            style="width: 86px; height: 86px; object-fit: cover;"
-            class="rounded mt-3"
-            src="${p.users.avatar_url}"
-            alt="Avatar"
-          >
+                    <span style="font-size: 13px;">
+                        ${role}
+                    </span>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 min-w-0 text-break w-100 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex align-items-center justify-content-between gap-2">
+                          <span class="d-flex align-items-center" style="font-size: 13px; gap: 7px; color: darkgrey;">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24">
+                                  <path d="M0 0h24v24H0z" fill="none" />
+                                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                                      <circle cx="12" cy="12" r="10" />
+                                      <path d="m15 16l-2.414-2.414A2 2 0 0 1 12 12.172V6" />
+                                  </g>
+                              </svg>
+
+                              Publicado ${createdAt}
+                          </span>
+                          <span class="small fw-bold d-lg-none" style="color: #777;">#1</span>
+                      </div>
+
+                      <div class="mt-2 mt-lg-3 reply-content">
+                        ${p.content}
+                      </div>
+                    </div>
+
+                    ${renderActionBar({
+                        targetType: "thread",
+                        targetId: p.id ?? "",
+                        authorName: p.users.name,
+                        postNumber: 1,
+                    })}
+                </div>
+
+                <div class="small fw-bold d-none d-lg-block" style="color: #777;">
+                    #1
+                </div>
+
+            </div>
         </div>
-
-        <div class="flex-grow-1 min-w-0 text-break">
-          <small>${createdAt}</small>
-
-          <div class="mt-3">
-            ${p.content}
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    `;
+        `;
     } else {
         thread_post_box.classList.add("d-none");
     }
 
-    p.replies.forEach((reply) => {
-        reply_post.insertAdjacentHTML("beforeend", renderReply(reply));
-    });
+    renderReplies(p.replies, false, hasMainPost);
 }
 
 async function checkSession(authUser) {
@@ -208,6 +413,7 @@ async function checkSession(authUser) {
 }
 
 async function init() {
+    ensureQuoteStyles();
     title_thread_topic.innerHTML = threadHeaderSkeleton();
     thread_post.innerHTML = threadPostSkeleton();
     reply_post.innerHTML = replySkeleton(3);
@@ -236,6 +442,9 @@ async function init() {
         console.error("Error al inicializar el thread:", error);
     }
 }
+
+thread_post?.addEventListener("click", handlePostActions);
+reply_post?.addEventListener("click", handlePostActions);
 
 supabase.auth.onAuthStateChange((event, session) => {
     checkSession(session?.user ?? null);

@@ -41,6 +41,8 @@ body {
 
 .title_post {
     transition: 0.3s all ease;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .title_post:hover {
@@ -564,6 +566,27 @@ body {
     color: white;
     font-style: normal;
 }
+.title_topic {
+    /* text-overflow: ellipsis; */
+    /* max-width: 100px; */
+    white-space: normal;
+    word-break: break-word;
+    color: white;
+}
+
+.title_recent {
+    text-overflow: ellipsis;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    color: white;
+}
+
+.name_topic {
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.2;
+}
 
 /* Respeta la preferencia de movimiento */
 @media (prefers-reduced-motion: reduce) {
@@ -663,7 +686,41 @@ body {
         min-width: 0px !important;
     }
 
+    #title_thread {
+        text-overflow: ellipsis;
+        /* max-width: 100px; */
+        white-space: nowrap;
+        overflow: hidden;
+        /* color: white; */
+    }
+
+    .avatar_topic {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .data_topic {
+        gap: 10px !important;
+    }
+
+    .name_topic {
+        font-size: 15px;
+    }
+
     /* #btn_logout {
         display: none;
     } */
+}
+
+@media (max-width: 990px) {
+    .data_topic {
+        gap: 10px !important;
+    }
+    .avatar_topic {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    .name_topic {
+        font-size: 16px !important;
+    }
 }

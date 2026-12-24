@@ -29,7 +29,7 @@ header.innerHTML = `
         </div>
         <div class="gap-3" id="profile_box" style="display: none;">
             <div class="d-flex align-items-center">
-                <a href="#"><img src="./src/image/notifications_icon.svg" style="width: 20px;"></a>
+                <a href="#"><img src="./src/image/notifications_slash_icon.svg" style="width: 20px;"></a>
             </div>
             <a href="#" class="text-decoration-none text-light" id="profile"></a>
         </div>

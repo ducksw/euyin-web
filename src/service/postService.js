@@ -10,6 +10,7 @@ export async function getPosts(legionId) {
             `
             id,
             title,
+            content,
             created_at,
             users (
                 id,

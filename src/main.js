@@ -87,13 +87,18 @@ function render_new_users(users) {
 }
 
 async function recent_activity(posts) {
+    if (!posts.length) {
+        recent_activity_euyin.innerHTML = "Sin actividad reciente";
+        return;
+    }
+
     const view_activity = posts.map((post) => {
         const rl = updateColorRole(post.users.role_id);
         const created_at = moment(post.created_at).locale("es").fromNow();
 
         return `
             <div class="d-flex flex-column"> 
-                <a href="./topic.html?thread=${post.id}" class="text-decoration-none" style="width: fit-content;"><b class="info_recent" style="font-size: 14px;">${post.title}</b></a>
+                <a href="./topic.html?thread=${post.id}" class="text-decoration-none title_recent" style="width: fit-content;"><b class="info_recent" style="font-size: 14px;">${post.title}</b></a>
                 <div class="info_recent">
                     Por <span style="color: ${rl};">${post.users.name}</span>, <span>${created_at}</span>
                 </div>
